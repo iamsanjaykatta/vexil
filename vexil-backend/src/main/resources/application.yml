@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: vexil-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/vexil}
+    username: ${DATABASE_USER:vexil_user}
+    password: ${DATABASE_PASSWORD:vexil_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  cache:
+    type: caffeine
+    cache-names: flags, evaluations
+    caffeine:
+      spec: expireAfterWrite=10m,maximumSize=5000
+
+# Custom application configuration
+app:
+  jwt:
+    secret: ${JWT_SECRET:4zV3cM5y8B1u7x9y2z5A8C1E4G7J9K0L1M3N5Q8T2W5Y7Z9a0b3c6f9i2l5o8r1u}
+    expiration-ms: 86400000 # 24 hours
+  sdk:
+    api-key: ${SDK_API_KEY:sdk_key_default_development_secret_123456}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
